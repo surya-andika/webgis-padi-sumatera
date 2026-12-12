@@ -2,6 +2,8 @@
 
 **Sistem Web GIS Interaktif untuk Visualisasi dan Prediksi Produksi Padi di Sumatera Berbasis Random Forest Regressor**
 
+🚀 **[Coba demo langsung](https://webgis-padi-sumatera.streamlit.app/)** (aplikasi bisa butuh ~30 detik untuk bangun kalau sedang tidur)
+
 Aplikasi Web GIS spasio-temporal yang mengintegrasikan visualisasi data historis produksi padi (1993–2020) dengan proyeksi prediktif berbasis *machine learning* (2021–2025) untuk delapan provinsi di Pulau Sumatera, berdasarkan faktor-faktor iklim.
 
 ---
@@ -91,7 +93,7 @@ Dokumentasi lengkap pipeline ML tersedia di [`notebook/pipeline_ml.ipynb`](noteb
 ### 1. Klon repositori
 
 ```bash
-git clone https://github.com/SuryaAndika3005/webgis-padi-sumatera.git
+git clone https://github.com/surya-andika/webgis-padi-sumatera.git
 cd webgis-padi-sumatera
 ```
 
