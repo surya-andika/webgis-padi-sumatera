@@ -5,7 +5,6 @@ Jalankan: streamlit run app.py
 
 import json
 import streamlit as st
-import streamlit.components.v1 as components
 import pandas as pd
 import plotly.graph_objects as go
 from sklearn.preprocessing import LabelEncoder, MinMaxScaler
@@ -343,11 +342,14 @@ const PROD_MAX  = {PROD_MAX};
 // ── Leaflet init ─────────────────────────────────────────────────────────────
 const map = L.map('map', {{
   center: [-0.8, 102.5], zoom: 6,
-  zoomControl: true, attributionControl: false,
+  zoomControl: true, attributionControl: true,
 }});
+map.attributionControl.setPrefix(false);
 
-L.tileLayer('https://{{s}}.basemaps.cartocdn.com/dark_all/{{z}}/{{x}}/{{y}}{{r}}.png', {{
-  maxZoom: 12
+// CARTO basemaps now need an API key, so the dark base comes from Esri (no key needed).
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{{z}}/{{y}}/{{x}}', {{
+  maxZoom: 12,
+  attribution: 'Tiles &copy; Esri'
 }}).addTo(map);
 
 // ── Color scale ──────────────────────────────────────────────────────────────
@@ -527,7 +529,7 @@ map.on('click', function(e){{
 </body>
 </html>"""
 
-    components.html(map_html, height=600, scrolling=False)
+    st.iframe(map_html, height=600)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -651,7 +653,7 @@ with tab_analisis:
             yaxis=dict(title="Produksi (ton)", gridcolor="#313244", tickformat=",.0f"),
             hovermode="x unified",
         )
-        st.plotly_chart(fig_prod, use_container_width=True)
+        st.plotly_chart(fig_prod, width="stretch")
 
         # ── Chart 2: Proyeksi variabel iklim (4 sub-chart) ────────────────────
         st.markdown("#### 🌡️ Proyeksi Variabel Input Model (Berdasarkan Tren Historis)")
@@ -738,7 +740,7 @@ with tab_analisis:
                     yaxis=dict(gridcolor="#313244"),
                     hovermode="x unified",
                 )
-                st.plotly_chart(fig_feat, use_container_width=True)
+                st.plotly_chart(fig_feat, width="stretch")
 
         # ── Tabel rincian proyeksi ─────────────────────────────────────────────
         st.markdown("#### 📋 Rincian Lengkap Proyeksi 2021–2025")
@@ -754,7 +756,7 @@ with tab_analisis:
                 "Curah Hujan (mm)"       : f"{row['Curah hujan']:.1f}",
                 "Kelembapan (%)"         : f"{row['Kelembapan']:.1f}",
             })
-        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True, height=215)
+        st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True, height=215)
 
         # ── Tabel tren variabel ────────────────────────────────────────────────
         with st.expander("📊 Detail Tren Regresi per Variabel"):
@@ -772,7 +774,7 @@ with tab_analisis:
                     "Kekuatan"   : signif,
                     "p-value"    : f"{meta['p_val']:.4f}",
                 })
-            st.dataframe(pd.DataFrame(trend_rows), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(trend_rows), width="stretch", hide_index=True)
 
         # ── Expander: historis lengkap ─────────────────────────────────────────
         with st.expander("📂 Data Historis Lengkap (1993–2020)"):
@@ -787,7 +789,7 @@ with tab_analisis:
                 "Kelembapan"    : "Kelembapan (%)",
                 "Suhu rata-rata": "Suhu (°C)",
             })
-            st.dataframe(hdisp, use_container_width=True, hide_index=True, height=300)
+            st.dataframe(hdisp, width="stretch", hide_index=True, height=300)
 
 
 # FOOTER
