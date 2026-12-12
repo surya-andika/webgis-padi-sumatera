@@ -124,7 +124,7 @@ def render_choropleth_map(
 
     tooltip = GeoJsonTooltip(
         fields=[PROV_COL, TARGET_COL],
-        aliases=["🌾 Provinsi", "📦 Produksi (ton)"],
+        aliases=["Provinsi", "Produksi (ton)"],
         localize=True,
         sticky=True,
         labels=True,

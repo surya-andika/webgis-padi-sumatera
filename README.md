@@ -2,7 +2,7 @@
 
 **Sistem Web GIS Interaktif untuk Visualisasi dan Prediksi Produksi Padi di Sumatera Berbasis Random Forest Regressor**
 
-🚀 **[Coba demo langsung](https://webgis-padi-sumatera.streamlit.app/)** (aplikasi bisa butuh ~30 detik untuk bangun kalau sedang tidur)
+**[Coba demo langsung](https://webgis-padi-sumatera.streamlit.app/)** (aplikasi bisa butuh ~30 detik untuk bangun kalau sedang tidur)
 
 Aplikasi Web GIS spasio-temporal yang mengintegrasikan visualisasi data historis produksi padi (1993–2020) dengan proyeksi prediktif berbasis *machine learning* (2021–2025) untuk delapan provinsi di Pulau Sumatera, berdasarkan faktor-faktor iklim.
 
@@ -125,7 +125,7 @@ Aplikasi akan terbuka otomatis di `http://localhost:8501`.
 
 ---
 
-## 📁 Struktur Proyek
+## Struktur Proyek
 
 ```
 webgis-padi-sumatera/

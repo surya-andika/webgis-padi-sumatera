@@ -154,11 +154,11 @@ if 'chosen_prov' not in st.session_state:
 # SIDEBAR
 # ─────────────────────────────────────────────────────────────────────────────
 with st.sidebar:
-    st.markdown("## 🌾 Web GIS Padi Sumatera")
+    st.markdown("## Web GIS Padi Sumatera")
     st.caption("Prediksi Produksi · Faktor Iklim")
     st.divider()
 
-    st.markdown("### 🤖 Performa Model")
+    st.markdown("### Performa Model")
     st.caption("Random Forest · 80/20 split")
     c1,c2 = st.columns(2)
     c1.metric("R²",   f"{metrics['R²']:.4f}")
@@ -166,7 +166,7 @@ with st.sidebar:
     st.metric("MAE",  f"{metrics['MAE']:,.0f} ton")
 
     st.divider()
-    st.markdown("### 📌 Cara Pakai")
+    st.markdown("### Cara Pakai")
     st.markdown("""
 - **Geser slider** atau **Play** untuk animasi peta
 - **Klik provinsi** di peta untuk melihat detail
@@ -176,13 +176,13 @@ with st.sidebar:
 # ─────────────────────────────────────────────────────────────────────────────
 # HEADER
 # ─────────────────────────────────────────────────────────────────────────────
-st.markdown("# 🌾 Produksi Padi Sumatera")
+st.markdown("# Produksi Padi Sumatera")
 st.divider()
 
 # ─────────────────────────────────────────────────────────────────────────────
 # TABS
 # ─────────────────────────────────────────────────────────────────────────────
-tab_map, tab_analisis = st.tabs(["🗺️  Peta Interaktif", "🔍  Analisis Prediksi"])
+tab_map, tab_analisis = st.tabs(["Peta Interaktif", "Analisis Prediksi"])
 
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB 1 — PETA
@@ -536,7 +536,7 @@ map.on('click', function(e){{
 # TAB 2 — ANALISIS PREDIKSI
 # ══════════════════════════════════════════════════════════════════════════════
 with tab_analisis:
-    st.markdown("### 🔍 Analisis & Prediksi per Provinsi")
+    st.markdown("### Analisis & Prediksi per Provinsi")
     st.markdown(
         "Pilih provinsi untuk melihat **tren historis**, "
         "**proyeksi variabel iklim** (via regresi linear), "
@@ -547,7 +547,7 @@ with tab_analisis:
     sel_col, _, __ = st.columns([2, 1, 1])
     with sel_col:
         chosen = st.selectbox(
-            "🌾 Pilih Provinsi",
+            "Pilih Provinsi",
             ["— Pilih provinsi —"] + SUMATERA,
             index=0, key="prov_select",
         )
@@ -555,7 +555,6 @@ with tab_analisis:
     if chosen == "— Pilih provinsi —":
         st.markdown("""
         <div class="placeholder-box">
-          <div style="font-size:2.8rem;margin-bottom:10px">🌾</div>
           <div style="font-size:1rem;font-weight:600;color:#a6adc8">
             Pilih provinsi di atas untuk memulai analisis
           </div>
@@ -589,7 +588,7 @@ with tab_analisis:
         # ── Kartu ringkas ──────────────────────────────────────────────────────
         st.markdown(f"""
         <div class="prov-card">
-          <div style="font-size:1.1rem;font-weight:700;color:#cba6f7;margin-bottom:10px">📍 {prov}</div>
+          <div style="font-size:1.1rem;font-weight:700;color:#cba6f7;margin-bottom:10px">{prov}</div>
           <div>
             <span class="stat-chip">Produksi 2020: <b>{last_prod:,.0f} ton</b></span>
             <span class="stat-chip">Tertinggi: <b>{max_prod:,.0f} ton</b> ({max_yr})</span>
@@ -603,7 +602,7 @@ with tab_analisis:
         st.markdown("")
 
         # ── Chart 1: Produksi historis + proyeksi ─────────────────────────────
-        st.markdown("#### 📈 Tren Produksi & Proyeksi")
+        st.markdown("#### Tren Produksi & Proyeksi")
         prov_idx = SUMATERA.index(prov)
         fig_prod = go.Figure()
 
@@ -656,10 +655,10 @@ with tab_analisis:
         st.plotly_chart(fig_prod, width="stretch")
 
         # ── Chart 2: Proyeksi variabel iklim (4 sub-chart) ────────────────────
-        st.markdown("#### 🌡️ Proyeksi Variabel Input Model (Berdasarkan Tren Historis)")
+        st.markdown("#### Proyeksi Variabel Input Model (Berdasarkan Tren Historis)")
         st.caption(
             "Setiap variabel diproyeksikan menggunakan **regresi linear OLS** atas data historis 1993–2020. "
-            "Tanda 🔴 = tren turun, 🟢 = tren naik — nilai ini menjadi input nyata ke model RF tiap tahunnya."
+            "Tanda ▼ = tren turun, ▲ = tren naik — nilai ini menjadi input nyata ke model RF tiap tahunnya."
         )
 
         feat_cfg = {
@@ -679,7 +678,7 @@ with tab_analisis:
                 meta  = trend_meta[feat]
                 slope = meta["slope"]
                 r2    = meta["r2"]
-                trend_icon = "🟢" if slope >= 0 else "🔴"
+                trend_icon = "▲" if slope >= 0 else "▼"
                 trend_txt  = f"+{slope:.3f}" if slope >= 0 else f"{slope:.3f}"
 
                 # Data historis
@@ -743,7 +742,7 @@ with tab_analisis:
                 st.plotly_chart(fig_feat, width="stretch")
 
         # ── Tabel rincian proyeksi ─────────────────────────────────────────────
-        st.markdown("#### 📋 Rincian Lengkap Proyeksi 2021–2025")
+        st.markdown("#### Rincian Lengkap Proyeksi 2021–2025")
         st.caption("Nilai variabel iklim di bawah adalah hasil proyeksi regresi linear, bukan baseline statis.")
 
         rows = []
@@ -759,13 +758,13 @@ with tab_analisis:
         st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True, height=215)
 
         # ── Tabel tren variabel ────────────────────────────────────────────────
-        with st.expander("📊 Detail Tren Regresi per Variabel"):
+        with st.expander("Detail Tren Regresi per Variabel"):
             st.caption("Slope = perubahan per tahun. R² mendekati 1 = tren sangat konsisten.")
             trend_rows = []
             for feat, meta in trend_meta.items():
                 slope = meta["slope"]
                 arah  = "Naik ↑" if slope > 0 else "Turun ↓"
-                signif = "✅ Kuat" if meta["r2"] > 0.3 else ("⚠️ Lemah" if meta["r2"] > 0.05 else "❌ Sangat lemah")
+                signif = "Kuat" if meta["r2"] > 0.3 else ("Lemah" if meta["r2"] > 0.05 else "Sangat lemah")
                 trend_rows.append({
                     "Variabel"   : feat,
                     "Slope/thn"  : f"{slope:+.4f}",
@@ -777,7 +776,7 @@ with tab_analisis:
             st.dataframe(pd.DataFrame(trend_rows), width="stretch", hide_index=True)
 
         # ── Expander: historis lengkap ─────────────────────────────────────────
-        with st.expander("📂 Data Historis Lengkap (1993–2020)"):
+        with st.expander("Data Historis Lengkap (1993–2020)"):
             hdisp = df_prov_hist[["Tahun","Produksi","Luas Panen",
                                    "Curah hujan","Kelembapan","Suhu rata-rata"]].copy()
             for c in ["Produksi","Luas Panen"]:
@@ -794,4 +793,4 @@ with tab_analisis:
 
 # FOOTER
 st.divider()
-st.caption("🌾 Web GIS Prediksi Produksi Padi Regional Sumatera · Random Forest · Data BPS/BMKG 1993–2020 · Tugas Akhir")
+st.caption("Web GIS Prediksi Produksi Padi Regional Sumatera · Random Forest · Data BPS/BMKG 1993–2020 · Tugas Akhir")
